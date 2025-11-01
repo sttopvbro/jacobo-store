@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jacobo.store</title>
+  <style>
+    /* ======== ESTILOS GENERALES ======== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #0a0a0a;
+      color: #fff;
+    }
+
+    /* ======== HEADER ======== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: rgba(0, 0, 50, 0.8);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      z-index: 1000;
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #00bfff;
+    }
+
+    header h1 {
+      color: #00bfff;
+      font-size: 1.5em;
+      font-weight: 600;
+    }
+
+    nav a {
+      margin-left: 25px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #00bfff;
+    }
+
+    /* ======== SECCIONES ======== */
+    section {
+      min-height: 100vh;
+      padding: 100px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.8s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #inicio {
+      background: linear-gradient(to bottom, #001f3f, #000);
+      text-align: center;
+    }
+
+    #inicio h2 {
+      font-size: 3em;
+      color: #00bfff;
+      margin-bottom: 20px;
+    }
+
+    #inicio p {
+      font-size: 1.2em;
+      color: #ccc;
+    }
+
+    #productos {
+      background-color: #111;
+    }
+
+    #productos h2, #sobre h2 {
+      font-size: 2.5em;
+      color: #00bfff;
+      margin-bottom: 30px;
+    }
+
+    .grid-productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .producto {
+      background-color: #1a1a1a;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .producto:hover {
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 0 20px #00bfff;
+    }
+
+    .producto img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .producto h3 {
+      margin: 10px 0;
+      color: #fff;
+    }
+
+    .producto p {
+      color: #aaa;
+    }
+
+    #sobre {
+      background-color: #0d0d0d;
+      text-align: center;
+    }
+
+    #sobre p {
+      max-width: 700px;
+      margin: 0 auto;
+      color: #ccc;
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #000;
+      border-top: 1px solid #00bfff;
+      color: #999;
+      font-size: 0.9em;
+    }
+
+    /* ======== MODAL ======== */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+
+    .modal-contenido {
+      background-color: #111;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      max-width: 400px;
+      box-shadow: 0 0 20px #00bfff;
+      animation: aparecer 0.3s ease;
+    }
+
+    .modal-contenido img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .modal-contenido h3 {
+      color: #00bfff;
+      margin-bottom: 10px;
+    }
+
+    .modal-contenido p {
+      color: #ccc;
+      font-size: 1em;
+      margin-bottom: 10px;
+    }
+
+    .cerrar {
+      background-color: #00bfff;
+      border: none;
+      color: #fff;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .cerrar:hover {
+      background-color: #0080ff;
+    }
+
+    @keyframes aparecer {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Jacobo.store</h1>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#productos">Mis Productos</a>
+      <a href="#sobre">Sobre Nosotros</a>
+    </nav>
+  </header>
+
+  <section id="inicio">
+    <h2>Bienvenido a Jacobo.store</h2>
+    <p>Tu tienda de ropa con estilo y actitud. Moda urbana, moderna y al mejor precio 💙</p>
+  </section>
+
+  <section id="productos">
+    <h2>Mis Productos</h2>
+    <div class="grid-productos">
+      <div class="producto" data-nombre="Polera Azul" data-precio="$15.000 CLP" data-descripcion="Polera de algodón azul eléctrico, cómoda y con estilo urbano.">
+        <img src="https://via.placeholder.com/250x250" alt="Producto 1">
+        <h3>Polera Azul</h3>
+        <p>$15.000 CLP</p>
+      </div>
+      <div class="producto" data-nombre="Conjunto NIKE TECH GREY" data-precio="$80.000" data-descripcion="Polerón premium con bordado Jacobo.store. Ideal para cualquier temporada.">
+        <img src="https://via.placeholder.com/250x250" alt="Producto 2">
+        <h3>CONJUNTO NIKE TECH GREY</h3>
+        <p>$25.000 CLP</p>
+      </div>
+      <div class="producto" data-nombre="Gorra Urban" data-precio="$10.000 CLP" data-descripcion="Gorra ajustable con diseño moderno. Perfecta para tu outfit urbano.">
+        <img src="https://via.placeholder.com/250x250" alt="Producto 3">
+        <h3>Gorra Urban</h3>
+        <p>$10.000 CLP</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <h2>Sobre Nosotros</h2>
+    <p>En <strong>Jacobo.store</strong> creemos que la ropa no solo se usa, se siente.  
+      Nacimos con la idea de mezclar el estilo urbano con la comodidad y autenticidad.  
+      Cada prenda está pensada para que expreses tu identidad con confianza y flow ⚡</p>
+  </section>
+
+  <footer>
+    © 2025 Jacobo.store — Todos los derechos reservados.
+  </footer>
+
+  <!-- ======== MODAL ======== -->
+  <div class="modal" id="modal">
+    <div class="modal-contenido">
+      <img src="" alt="Producto" id="modal-img">
+      <h3 id="modal-nombre"></h3>
+      <p id="modal-descripcion"></p>
+      <p><strong id="modal-precio"></strong></p>
+      <button class="cerrar" id="cerrar">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    // Animaciones al hacer scroll
+    const secciones = document.querySelectorAll("section");
+
+    function mostrarSecciones() {
+      const triggerBottom = window.innerHeight * 0.85;
+      secciones.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top < triggerBottom) sec.classList.add("visible");
+      });
+    }
+
+    window.addEventListener("scroll", mostrarSecciones);
+    window.addEventListener("load", mostrarSecciones);
+
+    // Interactividad de productos (modal)
+    const productos = document.querySelectorAll(".producto");
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modal-img");
+    const modalNombre = document.getElementById("modal-nombre");
+    const modalDescripcion = document.getElementById("modal-descripcion");
+    const modalPrecio = document.getElementById("modal-precio");
+    const cerrar = document.getElementById("cerrar");
+
+    productos.forEach(prod => {
+      prod.addEventListener("click", () => {
+        modal.style.display = "flex";
+        modalImg.src = prod.querySelector("img").src;
+        modalNombre.textContent = prod.dataset.nombre;
+        modalDescripcion.textContent = prod.dataset.descripcion;
+        modalPrecio.textContent = prod.dataset.precio;
+      });
+    });
+
+    cerrar.addEventListener("click", () => modal.style.display = "none");
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.style.display = "none";
+    });
+  </script>
+</body>
+</html>
